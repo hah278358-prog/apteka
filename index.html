@@ -1,0 +1,2646 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DORIXONA PLUS — Zamonaviy Onlayn Dorixona</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       DORIXONA PLUS DIZAYN TIZIMI (CUSTOM CSS — BITTA FAYL, TO‘LIQ MUSTAQIL)
+       Asosiy rang: #15966A | Qo‘shimcha rang: #B8EBD5 | Fon: #F5FBF7
+       ========================================================================= */
+    :root {
+      --pharma-primary: #15966A;
+      --pharma-primary-dark: #0F7350;
+      --pharma-secondary: #B8EBD5;
+      --pharma-secondary-soft: #E6F8F0;
+      --pharma-bg: #F5FBF7;
+      --pharma-surface: #FFFFFF;
+      --pharma-text: #0F241B;
+      --pharma-muted: #5C7268;
+      --pharma-border: #DCECE4;
+      --pharma-rx: #B45309;
+      --pharma-rx-bg: #FEF3C7;
+      --pharma-otc: #0F7350;
+      --pharma-otc-bg: #E6F8F0;
+      --radius-card: 20px;
+      --radius-btn: 14px;
+      --shadow-card: 0 8px 24px -4px rgba(21, 150, 106, 0.07), 0 2px 6px -1px rgba(15, 36, 27, 0.04);
+      --shadow-hover: 0 16px 34px -6px rgba(21, 150, 106, 0.16), 0 4px 12px -2px rgba(15, 36, 27, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--pharma-bg);
+      color: var(--pharma-text);
+      line-height: 1.55;
+      -webkit-tap-highlight-color: rgba(21, 150, 106, 0.18);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    button, a[href^="tel:"], .touch-target {
+      min-height: 44px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 14px;
+      padding-right: 14px;
+    }
+    @media (min-width: 640px) {
+      .container {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+    }
+
+    /* Top Info Strip */
+    .top-strip {
+      background: var(--pharma-primary);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      padding: 7px 0;
+    }
+    .top-strip-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .top-strip a {
+      font-weight: 700;
+      color: var(--pharma-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .top-strip a:hover {
+      color: #FFFFFF;
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--pharma-border);
+      width: 100%;
+    }
+    .header-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 68px;
+      padding: 8px 0;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
+      flex-shrink: 0;
+    }
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--pharma-primary), var(--pharma-primary-dark));
+      color: var(--pharma-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(21, 150, 106, 0.24);
+    }
+    .brand-name {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--pharma-primary);
+      line-height: 1.05;
+      display: block;
+    }
+    @media (min-width: 640px) {
+      .brand-name {
+        font-size: 21px;
+      }
+    }
+    .brand-name span {
+      color: var(--pharma-text);
+    }
+    .brand-sub {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--pharma-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      display: block;
+    }
+
+    /* Desktop Nav Links */
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 2px;
+    }
+    @media (min-width: 1080px) {
+      .desktop-nav {
+        display: flex;
+      }
+    }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      padding: 8px 11px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #395247;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .nav-btn:hover {
+      background: var(--pharma-secondary-soft);
+      color: var(--pharma-primary);
+    }
+    .nav-btn.active {
+      background: var(--pharma-secondary);
+      color: var(--pharma-text);
+      font-weight: 700;
+    }
+
+    /* Right Header Buttons: Profile, Cart, Hamburger */
+    .header-right-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .icon-action-btn {
+      height: 44px;
+      padding: 0 12px;
+      border-radius: 13px;
+      border: 1.5px solid var(--pharma-border);
+      background: var(--pharma-surface);
+      color: var(--pharma-text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .icon-action-btn:hover {
+      border-color: var(--pharma-primary);
+      background: var(--pharma-secondary-soft);
+    }
+    .cart-pill-btn {
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 13px;
+      border: none;
+      background: var(--pharma-primary);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 6px 16px rgba(21, 150, 106, 0.24);
+      transition: all 0.2s ease;
+    }
+    .cart-pill-btn:hover {
+      background: var(--pharma-primary-dark);
+      transform: translateY(-1px);
+    }
+    .cart-badge-num {
+      background: var(--pharma-secondary);
+      color: var(--pharma-text);
+      font-size: 11.5px;
+      font-weight: 800;
+      min-width: 21px;
+      height: 21px;
+      border-radius: 999px;
+      padding: 0 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .burger-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      border: 1.5px solid var(--pharma-border);
+      background: var(--pharma-surface);
+      color: var(--pharma-text);
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    @media (min-width: 1080px) {
+      .burger-btn {
+        display: none;
+      }
+    }
+
+    /* Prominent Search Bar Row inside Header */
+    .search-strip-row {
+      padding: 0 0 12px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .big-search-wrap {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      background: var(--pharma-bg);
+      border: 2px solid var(--pharma-secondary);
+      border-radius: 16px;
+      padding: 2px 6px 2px 14px;
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .big-search-wrap:focus-within {
+      border-color: var(--pharma-primary);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(21, 150, 106, 0.12);
+    }
+    .big-search-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--pharma-text);
+      font-size: 14px;
+      font-weight: 500;
+      min-height: 42px;
+      padding: 4px 8px;
+    }
+    .big-search-input:focus {
+      outline: none;
+    }
+    .clear-search-btn {
+      background: #E2EFE8;
+      border: none;
+      color: var(--pharma-text);
+      border-radius: 10px;
+      min-height: 34px;
+      padding: 0 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+    }
+    .clear-search-btn.visible {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Mobile Navigation Drawer */
+    .mobile-menu-panel {
+      display: none;
+      background: #FFFFFF;
+      border-top: 1px solid var(--pharma-border);
+      padding: 14px 16px 22px;
+      box-shadow: 0 18px 36px rgba(15, 36, 27, 0.14);
+    }
+    .mobile-menu-panel.open {
+      display: block;
+    }
+    .mobile-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .mobile-nav-item {
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: 1px solid var(--pharma-border);
+      background: var(--pharma-bg);
+      color: var(--pharma-text);
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
+    .mobile-nav-item.active {
+      background: var(--pharma-primary);
+      color: #FFFFFF;
+      border-color: var(--pharma-primary);
+    }
+
+    /* Sections */
+    .page-view {
+      display: none;
+      padding-top: 22px;
+      padding-bottom: 56px;
+    }
+    .page-view.active {
+      display: block;
+      animation: smoothFade 0.25s ease;
+    }
+    @keyframes smoothFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Buttons */
+    .btn-pharma {
+      background: var(--pharma-primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-btn);
+      padding: 11px 18px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: 0 6px 16px rgba(21, 150, 106, 0.22);
+      transition: all 0.2s ease;
+    }
+    .btn-pharma:hover:not(:disabled) {
+      background: var(--pharma-primary-dark);
+      transform: translateY(-1px);
+    }
+    .btn-pharma:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+    .btn-pharma:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-mint {
+      background: var(--pharma-secondary);
+      color: var(--pharma-text);
+      border: 1px solid rgba(21, 150, 106, 0.25);
+      border-radius: var(--radius-btn);
+      padding: 11px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+    }
+    .btn-mint:hover:not(:disabled) {
+      background: #9CE0C4;
+    }
+
+    .btn-light-outline {
+      background: #FFFFFF;
+      color: var(--pharma-text);
+      border: 1.5px solid var(--pharma-border);
+      border-radius: var(--radius-btn);
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+    }
+    .btn-light-outline:hover {
+      border-color: var(--pharma-primary);
+      color: var(--pharma-primary);
+      background: var(--pharma-secondary-soft);
+    }
+
+    /* Promotions Banner */
+    .promo-banner {
+      background: linear-gradient(125deg, var(--pharma-primary) 0%, var(--pharma-primary-dark) 100%);
+      color: #FFFFFF;
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 14px 30px rgba(21, 150, 106, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+    @media (min-width: 768px) {
+      .promo-banner {
+        padding: 32px 36px;
+      }
+    }
+    .promo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--pharma-secondary);
+      color: var(--pharma-text);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .promo-title {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+    @media (min-width: 768px) {
+      .promo-title {
+        font-size: 32px;
+      }
+    }
+
+    /* Category Pills & Cards */
+    .categories-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: thin;
+    }
+    .cat-pill {
+      background: var(--pharma-surface);
+      border: 1.5px solid var(--pharma-border);
+      color: var(--pharma-text);
+      border-radius: 14px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+    .cat-pill:hover {
+      border-color: var(--pharma-primary);
+      background: var(--pharma-secondary-soft);
+    }
+    .cat-pill.active {
+      background: var(--pharma-primary);
+      color: #FFFFFF;
+      border-color: var(--pharma-primary);
+    }
+
+    .cat-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .cat-cards-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+    }
+    @media (min-width: 1024px) {
+      .cat-cards-grid {
+        grid-template-columns: repeat(7, 1fr);
+      }
+    }
+    .cat-box-card {
+      background: var(--pharma-surface);
+      border: 1.5px solid var(--pharma-border);
+      border-radius: 18px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-card);
+    }
+    .cat-box-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--pharma-primary);
+      background: var(--pharma-secondary-soft);
+    }
+    .cat-box-icon {
+      font-size: 26px;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .cat-box-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--pharma-text);
+    }
+
+    /* Section Headers */
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 32px;
+      margin-bottom: 16px;
+    }
+    .sec-kicker {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--pharma-primary);
+      display: block;
+    }
+    .sec-heading {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--pharma-text);
+      margin: 2px 0 0;
+      letter-spacing: -0.015em;
+    }
+    @media (min-width: 640px) {
+      .sec-heading {
+        font-size: 25px;
+      }
+    }
+
+    /* =========================================================================
+       PRODUCT GRID: MANDATORY 2-COLUMN ON PHONE SCREENS, RESPONSIVE DESKTOP
+       ========================================================================= */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (min-width: 640px) {
+      .products-grid {
+        gap: 18px;
+      }
+    }
+    @media (min-width: 960px) {
+      .products-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    @media (min-width: 1240px) {
+      .products-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .product-card {
+      background: var(--pharma-surface);
+      border: 1px solid var(--pharma-border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--pharma-primary);
+    }
+
+    .product-thumb-wrap {
+      position: relative;
+      background: linear-gradient(145deg, #F2FBF7 0%, #E3F6EE 100%);
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow: hidden;
+    }
+    .product-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+    .badge-rx-status {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+    .badge-otc {
+      background: var(--pharma-otc-bg);
+      color: var(--pharma-otc);
+      border: 1px solid rgba(21, 150, 106, 0.25);
+    }
+    .badge-rx {
+      background: var(--pharma-rx-bg);
+      color: var(--pharma-rx);
+      border: 1px solid rgba(180, 83, 9, 0.28);
+    }
+    .badge-discount {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: var(--pharma-primary);
+      color: #FFFFFF;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .product-body {
+      padding: 11px 12px 8px;
+    }
+    @media (min-width: 640px) {
+      .product-body {
+        padding: 16px 18px 10px;
+      }
+    }
+    .product-cat-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--pharma-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .product-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--pharma-text);
+      margin: 3px 0 4px;
+      line-height: 1.25;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    @media (min-width: 640px) {
+      .product-title {
+        font-size: 16.5px;
+      }
+    }
+    .product-maker {
+      font-size: 11px;
+      color: var(--pharma-muted);
+      margin: 0 0 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .product-desc-short {
+      font-size: 11.5px;
+      color: #455D52;
+      margin: 0 0 8px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    @media (min-width: 640px) {
+      .product-desc-short {
+        font-size: 13px;
+      }
+    }
+    .product-price-now {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--pharma-primary-dark);
+    }
+    @media (min-width: 640px) {
+      .product-price-now {
+        font-size: 17px;
+      }
+    }
+    .product-price-old {
+      font-size: 11px;
+      color: #8A9E95;
+      text-decoration: line-through;
+      margin-left: 4px;
+    }
+
+    .product-card-actions {
+      padding: 8px 12px 12px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+    @media (min-width: 640px) {
+      .product-card-actions {
+        padding: 10px 18px 18px;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+    }
+    .btn-card-sm {
+      padding: 8px 10px;
+      font-size: 12px;
+      border-radius: 11px;
+      min-height: 40px;
+    }
+
+    /* Toolbar for Catalog */
+    .catalog-toolbar {
+      background: var(--pharma-surface);
+      border: 1px solid var(--pharma-border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 20px;
+    }
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+    }
+    .sort-select {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--pharma-border);
+      background: var(--pharma-bg);
+      color: var(--pharma-text);
+      font-size: 13px;
+      font-weight: 700;
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    /* Info Cards & Accordions */
+    .surface-card {
+      background: var(--pharma-surface);
+      border: 1px solid var(--pharma-border);
+      border-radius: var(--radius-card);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+    .grid-2-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 768px) {
+      .grid-2-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (min-width: 1100px) {
+      .grid-2-3.cols-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .faq-box {
+      background: var(--pharma-surface);
+      border: 1px solid var(--pharma-border);
+      border-radius: 16px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .faq-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 15px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--pharma-text);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .faq-content {
+      display: none;
+      padding: 0 18px 16px;
+      font-size: 13.5px;
+      color: #3E564B;
+      border-top: 1px solid #EDF6F1;
+      padding-top: 12px;
+    }
+    .faq-content.open {
+      display: block;
+    }
+
+    /* Forms & Inputs */
+    .field-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #2B4237;
+      margin-bottom: 6px;
+    }
+    .field-input, .field-select, .field-textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--pharma-border);
+      background: var(--pharma-bg);
+      color: var(--pharma-text);
+      font-size: 14px;
+      min-height: 44px;
+    }
+    .field-input:focus, .field-select:focus, .field-textarea:focus {
+      outline: none;
+      border-color: var(--pharma-primary);
+      background: #FFFFFF;
+    }
+    .field-error {
+      color: #C53030;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 4px;
+      display: none;
+    }
+    .field-error.show {
+      display: block;
+    }
+
+    /* Demo Notice */
+    .demo-alert {
+      background: #FFFBEB;
+      border: 1px solid #FCD34D;
+      color: #92400E;
+      border-radius: 15px;
+      padding: 12px 15px;
+      font-size: 12.5px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .demo-tag {
+      background: #D97706;
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 36, 27, 0.58);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow-y: auto;
+    }
+    .modal-overlay.open {
+      display: flex;
+    }
+    .modal-panel {
+      background: #FFFFFF;
+      border-radius: 24px;
+      width: 100%;
+      max-width: 740px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 56px rgba(15, 36, 27, 0.28);
+      animation: smoothFade 0.2s ease;
+    }
+    .modal-top {
+      background: linear-gradient(135deg, var(--pharma-primary), var(--pharma-primary-dark));
+      color: #FFFFFF;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal-x-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: none;
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Toast */
+    .toast-box {
+      position: fixed;
+      bottom: 18px;
+      left: 14px;
+      right: 14px;
+      max-width: 430px;
+      margin-left: auto;
+      z-index: 70;
+      background: var(--pharma-text);
+      color: #FFFFFF;
+      padding: 13px 16px;
+      border-radius: 15px;
+      border-left: 4px solid var(--pharma-secondary);
+      box-shadow: 0 14px 30px rgba(15, 36, 27, 0.28);
+      font-size: 13px;
+      font-weight: 600;
+      transform: translateY(110px);
+      opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      pointer-events: none;
+    }
+    .toast-box.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Footer */
+    .pharma-footer {
+      background: #0B1D15;
+      color: #B7CEC3;
+      padding: 44px 0 24px;
+      margin-top: auto;
+    }
+    .footer-cols {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid #1C382B;
+    }
+    @media (min-width: 640px) {
+      .footer-cols {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (min-width: 1024px) {
+      .footer-cols {
+        grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+      }
+    }
+    .footer-link {
+      background: transparent;
+      border: none;
+      color: #96B5A6;
+      font-size: 13px;
+      padding: 4px 0;
+      min-height: 36px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .footer-link:hover {
+      color: var(--pharma-secondary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- YUQORI TEZKOR PANEL -->
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <span>🌿 Litsenziyalangan onlayn dorixona • Tezkor yetkazib berish</span>
+      <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+        <a href="tel:+998950611012">📞 +998 95 061 10 12</a>
+        <button type="button" onclick="switchPage('branches')" style="background:rgba(184,235,213,0.2); color:#FFFFFF; border:none; border-radius:8px; padding:3px 9px; min-height:28px; font-size:12px; font-weight:700; cursor:pointer;">
+          📍 Filiallar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER + KATTA QIDIRUV PANELI + MOBIL MENYU -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top-row">
+        <!-- DORIXONA PLUS LOGO -->
+        <button type="button" onclick="switchPage('home')" class="brand-logo" aria-label="DORIXONA PLUS bosh sahifa">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <path d="M12 5v14M5 12h14" />
+              <rect x="3" y="3" width="18" height="18" rx="5" stroke-opacity="0.35" stroke-width="2" />
+            </svg>
+          </span>
+          <span>
+            <span class="brand-name">DORIXONA <span>PLUS</span></span>
+            <span class="brand-sub">Onlayn Dorixona</span>
+          </span>
+        </button>
+
+        <!-- DESKTOP NAVIGATSIYA -->
+        <nav class="desktop-nav" aria-label="Asosiy menyu">
+          <button type="button" data-page="home" onclick="switchPage('home')" class="nav-btn active">Bosh sahifa</button>
+          <button type="button" data-page="catalog" onclick="switchPage('catalog')" class="nav-btn">Katalog</button>
+          <button type="button" data-page="branches" onclick="switchPage('branches')" class="nav-btn">Filiallar</button>
+          <button type="button" data-page="delivery" onclick="switchPage('delivery')" class="nav-btn">Yetkazib berish</button>
+          <button type="button" data-page="about" onclick="switchPage('about')" class="nav-btn">Biz haqimizda & FAQ</button>
+          <button type="button" data-page="contact" onclick="switchPage('contact')" class="nav-btn">Aloqa</button>
+        </nav>
+
+        <!-- PROFIL, SAVATCHA, HAMBURGER -->
+        <div class="header-right-btns">
+          <button type="button" onclick="openProfileModal()" class="icon-action-btn" aria-label="Profil va buyurtmalar tarixi">
+            <span>👤</span>
+            <span id="header-profile-label">Profil</span>
+          </button>
+
+          <button type="button" onclick="openCartDrawerModal()" class="cart-pill-btn" aria-label="Savatchani ochish">
+            <span>🛒</span>
+            <span>Savatcha</span>
+            <span id="header-cart-count" class="cart-badge-num">0</span>
+          </button>
+
+          <button type="button" id="mobile-burger-btn" onclick="toggleMobileDrawer()" class="burger-btn" aria-label="Mobil menyuni ochish" aria-expanded="false">
+            ☰
+          </button>
+        </div>
+      </div>
+
+      <!-- KATTA QIDIRUV PANELI -->
+      <div class="search-strip-row">
+        <div class="big-search-wrap">
+          <span style="font-size:17px;" aria-hidden="true">🔍</span>
+          <input
+            type="search"
+            id="global-search-input"
+            oninput="handleGlobalSearchInput(this.value)"
+            placeholder="Dori vositasi, vitamin, kosmetika yoki tibbiy jihoz qidiring..."
+            class="big-search-input"
+            aria-label="Mahsulot qidirish"
+          />
+          <button type="button" id="clear-global-search-btn" onclick="clearGlobalSearch()" class="clear-search-btn">
+            Tozalash ✕
+          </button>
+        </div>
+        <button type="button" onclick="submitGlobalSearch()" class="btn-pharma" style="padding:10px 16px;">
+          Qidirish
+        </button>
+      </div>
+    </div>
+
+    <!-- MOBIL MENYU -->
+    <div id="mobile-menu-panel" class="mobile-menu-panel">
+      <div class="mobile-nav-grid">
+        <button type="button" data-page="home" onclick="switchPage('home'); closeMobileDrawer()" class="mobile-nav-item active">🏠 Bosh sahifa</button>
+        <button type="button" data-page="catalog" onclick="switchPage('catalog'); closeMobileDrawer()" class="mobile-nav-item">💊 Katalog</button>
+        <button type="button" data-page="branches" onclick="switchPage('branches'); closeMobileDrawer()" class="mobile-nav-item">📍 Filiallar</button>
+        <button type="button" data-page="delivery" onclick="switchPage('delivery'); closeMobileDrawer()" class="mobile-nav-item">🚚 Yetkazib berish</button>
+        <button type="button" data-page="about" onclick="switchPage('about'); closeMobileDrawer()" class="mobile-nav-item">ℹ️ Biz haqimizda & FAQ</button>
+        <button type="button" data-page="contact" onclick="switchPage('contact'); closeMobileDrawer()" class="mobile-nav-item">✉️ Aloqa</button>
+      </div>
+      <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+        <a href="tel:+998950611012" class="btn-mint" style="flex:1; min-width:200px;">
+          📞 Qo‘ng‘iroq: +998 95 061 10 12
+        </a>
+        <button type="button" onclick="closeMobileDrawer(); openProfileModal()" class="btn-light-outline" style="flex:1; min-width:140px;">
+          📦 Buyurtmalar tarixi
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ASOSIY SAHIFALAR -->
+  <main style="flex: 1 0 auto; width: 100%;">
+
+    <!-- ===================================================================== -->
+    <!-- 1. BOSH SAHIFA (HOME)                                                 -->
+    <!-- ===================================================================== -->
+    <section id="page-home" class="page-view active">
+      <div class="container">
+
+        <!-- AKSIALAR BANNERI -->
+        <div class="promo-banner">
+          <div style="max-width:700px; position:relative; z-index:2;">
+            <span class="promo-pill">🎉 MAXSUS AKSIYA • 20% gacha chegirma</span>
+            <h1 class="promo-title">Vitaminlar, gigiyena va salomatlik vositalari bir joyda</h1>
+            <p style="margin:0 0 18px; font-size:14px; color:#E8FBF3;">
+              <strong>DORIXONA PLUS</strong> — sertifikatlangan dori vositalari, vitaminlar, bolalar mahsulotlari va tibbiy jihozlar. Retseptli preparatlar uchun alohida demo retsept tekshirish bosqichi mavjud.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <button type="button" onclick="activatePromoFilter()" class="btn-mint">
+                🏷️ Aksiya mahsulotlarini ko‘rish
+              </button>
+              <button type="button" onclick="switchPage('catalog')" class="btn-light-outline" style="background:rgba(255,255,255,0.14); color:#FFFFFF; border-color:rgba(255,255,255,0.35);">
+                Barcha katalog ›
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7 TA KATEGORIYA KARTOCHKASI -->
+        <div class="sec-head">
+          <div>
+            <span class="sec-kicker">Bo‘limlar</span>
+            <h2 class="sec-heading">Mahsulot kategoriyalari</h2>
+          </div>
+          <button type="button" onclick="switchPage('catalog')" class="btn-light-outline btn-card-sm">
+            Barchasini ko‘rish ›
+          </button>
+        </div>
+        <div id="home-categories-grid" class="cat-cards-grid"></div>
+
+        <!-- DEMO REJIM OGOHLANTIRISHI -->
+        <div class="demo-alert" style="margin-top:22px;">
+          <span class="demo-tag">Demo rejim</span>
+          <div>
+            Katalog, savatcha, buyurtmalar tarixi va profil ma’lumotlari brauzeringizdagi <strong>localStorage</strong> xotirasida saqlanadi. Retsept talab qilinadigan dorilar savatchaga qo‘shilishidan oldin <strong>demo retsept tekshirish</strong> bosqichidan o‘tadi; haqiqiy dorixonada berishda litsenziyalangan farmatsevt va haqiqiy retsept tekshiruvi talab qilinadi.
+          </div>
+        </div>
+
+        <!-- ENG KO‘P SOTILADIGAN MAHSULOTLAR (TELEFONDA 2 USTUNLI) -->
+        <div class="sec-head">
+          <div>
+            <span class="sec-kicker">Xit tanlov</span>
+            <h2 class="sec-heading">Eng ko‘p sotiladigan mahsulotlar</h2>
+          </div>
+          <button type="button" onclick="openCatalogWithFilter('Barchasi')" class="btn-light-outline btn-card-sm">
+            Katalogda ochish ›
+          </button>
+        </div>
+        <div id="bestsellers-grid" class="products-grid"></div>
+
+        <!-- YANGI MAHSULOTLAR (TELEFONDA 2 USTUNLI) -->
+        <div class="sec-head">
+          <div>
+            <span class="sec-kicker">Klinik tushum</span>
+            <h2 class="sec-heading">Yangi mahsulotlar</h2>
+          </div>
+          <button type="button" onclick="openCatalogWithFilter('Barchasi')" class="btn-light-outline btn-card-sm">
+            Barchasi ›
+          </button>
+        </div>
+        <div id="new-arrivals-grid" class="products-grid"></div>
+
+        <!-- TAVSIYA ETILGAN MAHSULOTLAR (TELEFONDA 2 USTUNLI) -->
+        <div class="sec-head">
+          <div>
+            <span class="sec-kicker">Farmatsevt tavsiyasi</span>
+            <h2 class="sec-heading">Tavsiya etilgan mahsulotlar</h2>
+          </div>
+          <button type="button" onclick="openCatalogWithFilter('Barchasi')" class="btn-light-outline btn-card-sm">
+            Barchasi ›
+          </button>
+        </div>
+        <div id="recommended-grid" class="products-grid"></div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. TO‘LIQ KATALOG (FILTER + QIDIRUV + NARX BO‘YICHA SARALASH)         -->
+    <!-- ===================================================================== -->
+    <section id="page-catalog" class="page-view">
+      <div class="container">
+        <div class="catalog-toolbar">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+            <div>
+              <span class="sec-kicker">Dorixona katalogi</span>
+              <h1 class="sec-heading">Barcha mahsulotlar</h1>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <label for="catalog-sort-select" class="field-label" style="margin:0;">Narx bo‘yicha saralash:</label>
+              <select id="catalog-sort-select" onchange="renderFullCatalog()" class="sort-select">
+                <option value="default">Standart tartib</option>
+                <option value="price-asc">Narx: arzondan qimmatga</option>
+                <option value="price-desc">Narx: qimmatdan arzonga</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="catalog-category-pills" class="categories-strip" style="margin-top:14px;"></div>
+
+          <div class="toolbar-row">
+            <label style="display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:600; cursor:pointer; min-height:40px;">
+              <input type="checkbox" id="promo-only-checkbox" onchange="renderFullCatalog()" />
+              <span>Faqat aksiya / chegirmali mahsulotlar</span>
+            </label>
+            <span id="catalog-result-counter" style="font-size:13px; font-weight:700; color:var(--pharma-muted);"></span>
+          </div>
+        </div>
+
+        <div id="full-catalog-grid" class="products-grid"></div>
+
+        <div id="catalog-empty-state" class="surface-card" style="display:none; text-align:center; padding:36px 20px; margin-top:14px;">
+          <div style="font-size:32px; margin-bottom:8px;">💊</div>
+          <h3 style="margin:0 0 6px; font-weight:800;">Mos mahsulot topilmadi</h3>
+          <p style="margin:0 0 14px; color:var(--pharma-muted); font-size:13.5px;">Qidiruv so‘zini o‘zgartiring yoki kategoriyani tanlang.</p>
+          <button type="button" onclick="resetCatalogFilters()" class="btn-pharma">Filtrlarni tozalash</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. DORIXONA FILIALLARI                                                -->
+    <!-- ===================================================================== -->
+    <section id="page-branches" class="page-view">
+      <div class="container">
+        <div class="sec-head" style="margin-top:0;">
+          <div>
+            <span class="sec-kicker">Tarmoq filiallari</span>
+            <h1 class="sec-heading">DORIXONA PLUS filiallari</h1>
+          </div>
+          <a href="tel:+998950611012" class="btn-pharma">📞 +998 95 061 10 12</a>
+        </div>
+
+        <div class="grid-2-3 cols-3">
+          <div class="surface-card">
+            <span class="badge-rx-status badge-otc" style="position:static; display:inline-block; margin-bottom:8px;">24/7 Ishlaydi</span>
+            <h3 style="margin:0 0 6px; font-size:17px; font-weight:800;">Yunusobod Markaziy Filiali</h3>
+            <p style="margin:0 0 6px; font-size:13.5px; color:#3E564B;">📍 Toshkent sh., Amir Temur shoh ko‘chasi, 108-uy</p>
+            <p style="margin:0 0 12px; font-size:13px; color:var(--pharma-muted);">🕒 Har kuni, 24 soat • Retsept qabul qilish punkti mavjud</p>
+            <a href="tel:+998950611012" class="btn-mint btn-card-sm" style="width:100%;">📞 +998 95 061 10 12</a>
+          </div>
+
+          <div class="surface-card">
+            <span class="badge-rx-status badge-otc" style="position:static; display:inline-block; margin-bottom:8px;">08:00 – 23:00</span>
+            <h3 style="margin:0 0 6px; font-size:17px; font-weight:800;">Chilonzor Filiali</h3>
+            <p style="margin:0 0 6px; font-size:13.5px; color:#3E564B;">📍 Toshkent sh., Bunyodkor shoh ko‘chasi, 24-uy</p>
+            <p style="margin:0 0 12px; font-size:13px; color:var(--pharma-muted);">🕒 Dush – Yak: 08:00 – 23:00 • Kuryer markazi</p>
+            <a href="tel:+998950611012" class="btn-mint btn-card-sm" style="width:100%;">📞 +998 95 061 10 12</a>
+          </div>
+
+          <div class="surface-card">
+            <span class="badge-rx-status badge-otc" style="position:static; display:inline-block; margin-bottom:8px;">08:00 – 22:00</span>
+            <h3 style="margin:0 0 6px; font-size:17px; font-weight:800;">Samarqand Mintaqaviy Filiali</h3>
+            <p style="margin:0 0 6px; font-size:13.5px; color:#3E564B;">📍 Samarqand sh., Universitet xiyoboni, 15-uy</p>
+            <p style="margin:0 0 12px; font-size:13px; color:var(--pharma-muted);">🕒 Dush – Yak: 08:00 – 22:00 • Viloyat bo‘ylab yetkazish</p>
+            <a href="tel:+998950611012" class="btn-mint btn-card-sm" style="width:100%;">📞 +998 95 061 10 12</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. YETKAZIB BERISH HAQIDA MA'LUMOT                                    -->
+    <!-- ===================================================================== -->
+    <section id="page-delivery" class="page-view">
+      <div class="container">
+        <div class="sec-head" style="margin-top:0;">
+          <div>
+            <span class="sec-kicker">Logistika va saqlash harorati</span>
+            <h1 class="sec-heading">Yetkazib berish shartlari</h1>
+          </div>
+          <button type="button" onclick="openCartDrawerModal()" class="btn-pharma">🛒 Savatchaga o‘tish</button>
+        </div>
+
+        <div class="grid-2-3 cols-3">
+          <div class="surface-card">
+            <div style="font-size:28px; margin-bottom:8px;">⚡</div>
+            <h3 style="margin:0 0 6px; font-size:17px; font-weight:800;">Tezkor kuryer (60 daqiqagacha)</h3>
+            <p style="margin:0; font-size:13.5px; color:#3E564B;">
+              Toshkent shahri ichida <strong>150 000 so‘m</strong> va undan yuqori buyurtmalarga yetkazib berish <strong>BEPUL</strong> (undan kam buyurtmalarga 15 000 so‘m).
+            </p>
+          </div>
+
+          <div class="surface-card">
+            <div style="font-size:28px; margin-bottom:8px;">❄️</div>
+            <h3 style="margin:0 0 6px; font-size:17px; font-weight:800;">Termo-sumka nazorati</h3>
+            <p style="margin:0; font-size:13.5px; color:#3E564B;">
+              Harorat rejimi talab qilinadigan preparatlar va mahsulotlar maxsus termo-konteynerlarda, yo‘riqnoma shartlariga muvofiq yetkaziladi.
+            </p>
+          </div>
+
+          <div class="surface-card">
+            <div style="font-size:28px; margin-bottom:8px;">🏪</div>
+            <h3 style="margin:0 0 6px; font-size:17px; font-weight:800;">Filialdan olib ketish</h3>
+            <p style="margin:0; font-size:13.5px; color:#3E564B;">
+              Buyurtmani o‘zingizga yaqin DORIXONA PLUS filialidan navbatsiz olib ketishingiz mumkin. Qo‘shimcha to‘lov olinmaydi.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. BIZ HAQIMIZDA VA FAQ                                               -->
+    <!-- ===================================================================== -->
+    <section id="page-about" class="page-view">
+      <div class="container">
+        <div class="surface-card" style="margin-bottom:28px;">
+          <span class="sec-kicker">Biz haqimizda</span>
+          <h1 class="sec-heading">DORIXONA PLUS — Sog‘lom hayot uchun ishonchli tanlov</h1>
+          <p style="margin:12px 0 16px; font-size:14px; color:#3E564B; max-width:860px;">
+            Biz bemorlar va xaridorlarga sifatli dori vositalari, vitaminlar, bolalar mahsulotlari, gigiyena va kosmetika vositalari, tibbiy jihozlar hamda birinchi yordam vositalarini qulay onlayn formatda taqdim etamiz.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button type="button" onclick="switchPage('catalog')" class="btn-pharma">💊 Katalogga o‘tish</button>
+            <a href="tel:+998950611012" class="btn-mint">📞 +998 95 061 10 12</a>
+          </div>
+        </div>
+
+        <h2 class="sec-heading" style="margin-bottom:14px;">Ko‘p beriladigan savollar (FAQ)</h2>
+        <div id="pharma-faq-container"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. ALOQA                                                              -->
+    <!-- ===================================================================== -->
+    <section id="page-contact" class="page-view">
+      <div class="container">
+        <div class="sec-head" style="margin-top:0;">
+          <div>
+            <span class="sec-kicker">Bog‘lanish</span>
+            <h1 class="sec-heading">Biz bilan aloqa</h1>
+          </div>
+        </div>
+
+        <div class="grid-2-3">
+          <div class="surface-card">
+            <h3 style="margin:0 0 10px; font-size:17px; font-weight:800;">Aloqa ma’lumotlari</h3>
+            <p style="margin:0 0 10px; font-size:13.5px; color:#3E564B;">
+              Savollaringiz bormi? Farmatsevt maslahati va buyurtmalar bo‘yicha quyidagi raqamga qo‘ng‘iroq qiling:
+            </p>
+            <a href="tel:+998950611012" class="btn-pharma" style="width:100%; margin-bottom:14px; font-size:15px;">
+              📞 +998 95 061 10 12
+            </a>
+            <div style="font-size:13px; color:var(--pharma-muted);">
+              <div>📍 Manzil: Toshkent sh., Amir Temur shoh ko‘chasi, 108-uy</div>
+              <div style="margin-top:4px;">🕒 Ish vaqti: 24/7</div>
+            </div>
+          </div>
+
+          <form onsubmit="handleContactSubmit(event)" class="surface-card">
+            <h3 style="margin:0 0 12px; font-size:17px; font-weight:800;">Murojaat yuborish</h3>
+            <div style="margin-bottom:10px;">
+              <label class="field-label" for="pharma-contact-name">Ismingiz *</label>
+              <input type="text" id="pharma-contact-name" class="field-input" placeholder="Ismingiz" required />
+            </div>
+            <div style="margin-bottom:10px;">
+              <label class="field-label" for="pharma-contact-phone">Telefon raqami *</label>
+              <input type="tel" id="pharma-contact-phone" class="field-input" placeholder="+998 95 061 10 12" required />
+            </div>
+            <div style="margin-bottom:14px;">
+              <label class="field-label" for="pharma-contact-msg">Xabar *</label>
+              <textarea id="pharma-contact-msg" rows="3" class="field-textarea" placeholder="Savol yoki taklifingizni yozing..." required></textarea>
+            </div>
+            <button type="submit" id="pharma-contact-btn" class="btn-pharma" style="width:100%;">
+              Xabarni yuborish
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="pharma-footer">
+    <div class="container">
+      <div class="footer-cols">
+        <div>
+          <div style="font-size:20px; font-weight:800; color:#FFFFFF; margin-bottom:8px;">
+            DORIXONA <span style="color:var(--pharma-secondary);">PLUS</span>
+          </div>
+          <p style="margin:0 0 10px; font-size:13px; color:#96B5A6;">
+            Zamonaviy onlayn dorixona. Sifat kafolati, tezkor yetkazib berish va qulay xizmat.
+          </p>
+          <a href="tel:+998950611012" style="color:var(--pharma-secondary); font-weight:800; font-size:15px; display:inline-flex; align-items:center; gap:6px; min-height:40px;">
+            📞 +998 95 061 10 12
+          </a>
+        </div>
+
+        <div>
+          <div style="font-weight:700; color:#FFFFFF; margin-bottom:8px;">Sahifalar</div>
+          <button type="button" onclick="switchPage('home')" class="footer-link">Bosh sahifa</button><br/>
+          <button type="button" onclick="switchPage('catalog')" class="footer-link">Katalog</button><br/>
+          <button type="button" onclick="switchPage('branches')" class="footer-link">Dorixona filiallari</button><br/>
+          <button type="button" onclick="switchPage('delivery')" class="footer-link">Yetkazib berish</button>
+        </div>
+
+        <div>
+          <div style="font-weight:700; color:#FFFFFF; margin-bottom:8px;">Kategoriyalar</div>
+          <button type="button" onclick="openCatalogWithFilter('Dori vositalari')" class="footer-link">Dori vositalari</button><br/>
+          <button type="button" onclick="openCatalogWithFilter('Vitaminlar')" class="footer-link">Vitaminlar</button><br/>
+          <button type="button" onclick="openCatalogWithFilter('Bolalar mahsulotlari')" class="footer-link">Bolalar mahsulotlari</button><br/>
+          <button type="button" onclick="openCatalogWithFilter('Tibbiy jihozlar')" class="footer-link">Tibbiy jihozlar</button>
+        </div>
+
+        <div>
+          <div style="font-weight:700; color:#FFFFFF; margin-bottom:8px;">Aloqa va Profil</div>
+          <a href="tel:+998950611012" class="footer-link" style="color:#FFFFFF; font-weight:700;">📞 +998 95 061 10 12</a><br/>
+          <button type="button" onclick="openProfileModal()" class="footer-link">👤 Profil & Buyurtmalar tarixi</button><br/>
+          <button type="button" onclick="openCartDrawerModal()" class="btn-mint btn-card-sm" style="margin-top:8px;">🛒 Savatchani ochish</button>
+        </div>
+      </div>
+
+      <div style="padding-top:16px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; font-size:12px; color:#6E8D7E;">
+        <span>© 2026 DORIXONA PLUS. Barcha huquqlar himoyalangan.</span>
+        <span>Aloqa: <a href="tel:+998950611012" style="color:#96B5A6; font-weight:700;">+998 95 061 10 12</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: MAHSULOT BATAFSIL MA'LUMOTI                                    -->
+  <!-- ===================================================================== -->
+  <div id="product-detail-modal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-panel" id="product-detail-content"></div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: DEMO RETSEPT TEKSHIRISH BOSQICHI (PRESCRIPTION VERIFICATION) -->
+  <!-- ===================================================================== -->
+  <div id="prescription-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="rx-modal-title">
+    <div class="modal-panel">
+      <div class="modal-top" style="background: linear-gradient(135deg, #B45309, #92400E);">
+        <div>
+          <h3 id="rx-modal-title" style="margin:0; font-size:18px; font-weight:800;">📋 Demo Retsept Tekshirish Bosqichi</h3>
+          <p style="margin:2px 0 0; font-size:12px; color:#FEF3C7;">Retsept talab qilinadigan mahsulot uchun majburiy tekshiruv</p>
+        </div>
+        <button type="button" onclick="closePrescriptionModal()" class="modal-x-btn" aria-label="Yopish">✕</button>
+      </div>
+
+      <div style="padding:20px;">
+        <div class="demo-alert" style="margin-bottom:14px;">
+          <span class="demo-tag">Demo bosqich</span>
+          <div>
+            Ushbu retsept tekshiruvi <strong>namoyish (demo)</strong> rejimida ishlaydi. Retseptli preparatlar oddiy bir bosish bilan savatchaga avtomatik qo‘shilmaydi. Haqiqiy dorixonada retseptni litsenziyalangan farmatsevt tekshiradi.
+          </div>
+        </div>
+
+        <div id="rx-target-product-box" style="background:var(--pharma-bg); border:1px solid var(--pharma-border); border-radius:14px; padding:12px 14px; margin-bottom:14px; font-size:13.5px;"></div>
+
+        <form id="prescription-verify-form" onsubmit="submitPrescriptionVerification(event)" novalidate style="display:flex; flex-direction:column; gap:12px;">
+          <div>
+            <label class="field-label" for="rx-code-input">Retsept seriyasi / raqami (Demo) *</label>
+            <input type="text" id="rx-code-input" class="field-input" placeholder="Masalan: RX-2026-8412" />
+            <div id="rx-err-code" class="field-error">Iltimos, retsept seriya/raqamini kiriting (kamida 4 belgi).</div>
+          </div>
+
+          <div>
+            <label class="field-label" for="rx-doctor-input">Shifokor F.I.Sh. yoki klinika nomi *</label>
+            <input type="text" id="rx-doctor-input" class="field-input" placeholder="Masalan: Dr. Karimov A. / Poliklinika №2" />
+            <div id="rx-err-doctor" class="field-error">Iltimos, shifokor yoki klinika ma’lumotini kiriting.</div>
+          </div>
+
+          <div>
+            <label class="field-label" for="rx-file-input">Retsept nusxasi (Rasm/PDF — Demo yuklash)</label>
+            <input type="file" id="rx-file-input" accept="image/*,.pdf" class="field-input" style="padding:8px;" />
+            <div style="font-size:11.5px; color:var(--pharma-muted); margin-top:4px;">
+              Fayl brauzerda mahalliy demo tekshiruv uchun tanlanadi (tashqi serverga yuborilmaydi).
+            </div>
+          </div>
+
+          <label style="display:flex; align-items:flex-start; gap:8px; font-size:12.5px; color:#3E564B; cursor:pointer;">
+            <input type="checkbox" id="rx-confirm-checkbox" style="margin-top:3px;" />
+            <span>Retsept ma’lumotlari haqiqiyligini tasdiqlayman va farmatsevt bilan bog‘lanishga roziman.</span>
+          </label>
+          <div id="rx-err-check" class="field-error">Tasdiqlash belgisini qo‘ying.</div>
+
+          <button type="submit" id="rx-verify-btn" class="btn-pharma" style="width:100%; padding:13px;">
+            ✓ Demo retseptni tekshirish va savatchaga qo‘shish
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: SAVATCHA VA BUYURTMA BERISH (CART & CHECKOUT + LOCALSTORAGE) -->
+  <!-- ===================================================================== -->
+  <div id="cart-drawer-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="cart-modal-title">
+    <div class="modal-panel">
+      <div class="modal-top">
+        <div>
+          <h3 id="cart-modal-title" style="margin:0; font-size:18px; font-weight:800;">🛒 Savatcha va Buyurtma berish</h3>
+          <p style="margin:2px 0 0; font-size:12px; color:var(--pharma-secondary);">DORIXONA PLUS • Aloqa: +998 95 061 10 12</p>
+        </div>
+        <button type="button" onclick="closeCartDrawerModal()" class="modal-x-btn" aria-label="Yopish">✕</button>
+      </div>
+
+      <div style="padding:20px;">
+        <div id="cart-line-items"></div>
+
+        <div id="cart-summary-and-checkout" style="margin-top:16px; padding-top:16px; border-top:1.5px solid var(--pharma-border);">
+          <div style="background:var(--pharma-bg); border-radius:16px; padding:14px; margin-bottom:16px; font-size:13.5px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+              <span>Mahsulotlar summasi:</span>
+              <strong id="cart-subtotal-text">0 so‘m</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+              <span>Yetkazib berish:</span>
+              <strong id="cart-delivery-text">15 000 so‘m</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:16px; font-weight:800; color:var(--pharma-primary-dark); padding-top:8px; border-top:1px dashed var(--pharma-border);">
+              <span>Jami to‘lov:</span>
+              <span id="cart-grand-total-text">0 so‘m</span>
+            </div>
+          </div>
+
+          <form id="pharma-checkout-form" onsubmit="submitPharmacyOrder(event)" novalidate style="display:flex; flex-direction:column; gap:12px;">
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px;">
+              <div>
+                <label class="field-label" for="checkout-name">Ismingiz *</label>
+                <input type="text" id="checkout-name" class="field-input" placeholder="Masalan: Jasur Karimov" />
+                <div id="chk-err-name" class="field-error">Iltimos, ismingizni kiriting.</div>
+              </div>
+              <div>
+                <label class="field-label" for="checkout-phone">Telefon raqami *</label>
+                <input type="tel" id="checkout-phone" class="field-input" placeholder="+998 95 061 10 12" />
+                <div id="chk-err-phone" class="field-error">Iltimos, telefon raqamini kiriting.</div>
+              </div>
+            </div>
+
+            <div>
+              <label class="field-label" for="checkout-delivery-type">Olish usuli</label>
+              <select id="checkout-delivery-type" onchange="renderCartDrawerContent()" class="field-select">
+                <option value="courier">Kuryer orqali manzilga yetkazish</option>
+                <option value="pickup">Filialdan olib ketish (0 so‘m)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="field-label" for="checkout-address">Yetkazib berish manzili / Filial *</label>
+              <input type="text" id="checkout-address" class="field-input" placeholder="Toshkent sh., tuman, ko‘cha, uy" />
+              <div id="chk-err-address" class="field-error">Iltimos, manzilni kiriting.</div>
+            </div>
+
+            <button type="submit" id="checkout-submit-btn" class="btn-pharma" style="width:100%; padding:14px; font-size:15px;">
+              ✓ Buyurtma berish (Demo)
+            </button>
+          </form>
+
+          <div id="checkout-success-box" style="display:none; margin-top:14px; background:var(--pharma-secondary-soft); border:1px solid var(--pharma-primary); color:var(--pharma-primary-dark); padding:14px; border-radius:14px; font-size:13.5px; font-weight:700;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: PROFIL VA BUYURTMALAR TARIXI (LOCALSTORAGE)                  -->
+  <!-- ===================================================================== -->
+  <div id="profile-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+    <div class="modal-panel">
+      <div class="modal-top">
+        <div>
+          <h3 id="profile-modal-title" style="margin:0; font-size:18px; font-weight:800;">👤 Profil va Buyurtmalar tarixi</h3>
+          <p style="margin:2px 0 0; font-size:12px; color:var(--pharma-secondary);">localStorage xotirasi • Aloqa: +998 95 061 10 12</p>
+        </div>
+        <button type="button" onclick="closeProfileModal()" class="modal-x-btn" aria-label="Yopish">✕</button>
+      </div>
+
+      <div style="padding:20px;">
+        <form onsubmit="saveUserProfile(event)" class="surface-card" style="padding:16px; margin-bottom:18px;">
+          <div style="font-size:15px; font-weight:800; margin-bottom:10px;">Mijoz profili (Demo)</div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px; margin-bottom:12px;">
+            <div>
+              <label class="field-label" for="prof-name-input">Ism</label>
+              <input type="text" id="prof-name-input" class="field-input" placeholder="Ismingiz" />
+            </div>
+            <div>
+              <label class="field-label" for="prof-phone-input">Telefon</label>
+              <input type="tel" id="prof-phone-input" class="field-input" placeholder="+998 95 061 10 12" />
+            </div>
+          </div>
+          <div style="margin-bottom:12px;">
+            <label class="field-label" for="prof-addr-input">Doimiy manzil</label>
+            <input type="text" id="prof-addr-input" class="field-input" placeholder="Manzil" />
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between;">
+            <button type="submit" class="btn-pharma btn-card-sm">Profilni saqlash</button>
+            <button type="button" onclick="resetAllDemoStorage()" class="btn-light-outline btn-card-sm" style="color:#C53030; border-color:#FEB2B2;">
+              Demo ma’lumotlarni tiklash
+            </button>
+          </div>
+        </form>
+
+        <h4 style="margin:0 0 10px; font-size:15px; font-weight:800;">Buyurtmalar tarixi</h4>
+        <div id="profile-orders-history"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="pharma-toast" class="toast-box" role="status" aria-live="polite">
+    <span id="pharma-toast-msg">Tayyor</span>
+  </div>
+
+  <!-- =========================================================================
+       DORIXONA PLUS JAVASCRIPT LOGIKASI (TO‘LIQ, XATOLARSIZ, MUSTAQIL)
+       ========================================================================= -->
+  <script>
+    (function () {
+      "use strict";
+
+      // 1. 7 TA KATEGORIYA
+      const CATEGORIES = [
+        { name: "Dori vositalari", icon: "💊" },
+        { name: "Vitaminlar", icon: "🍊" },
+        { name: "Bolalar mahsulotlari", icon: "🍼" },
+        { name: "Gigiyena", icon: "🧼" },
+        { name: "Kosmetika", icon: "✨" },
+        { name: "Tibbiy jihozlar", icon: "🩺" },
+        { name: "Birinchi yordam vositalari", icon: "🩹" }
+      ];
+
+      // Reliable SVG data artwork generator (works 100% offline/online with zero broken image URLs)
+      function makeProductArtwork(title, subtitle, accentColor) {
+        const safeTitle = String(title).slice(0, 22).replace(/[<>&"]/g, "");
+        const safeSub = String(subtitle).slice(0, 20).replace(/[<>&"]/g, "");
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+          <rect width="400" height="300" rx="20" fill="#E9F8F1"/>
+          <circle cx="330" cy="60" r="70" fill="#B8EBD5" opacity="0.55"/>
+          <circle cx="70" cy="245" r="85" fill="#B8EBD5" opacity="0.4"/>
+          <rect x="135" y="52" width="130" height="145" rx="22" fill="#FFFFFF" stroke="${accentColor}" stroke-width="4"/>
+          <rect x="155" y="34" width="90" height="24" rx="8" fill="${accentColor}"/>
+          <path d="M200 96v44M178 118h44" stroke="${accentColor}" stroke-width="8" stroke-linecap="round"/>
+          <text x="200" y="232" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#0F241B">${safeTitle}</text>
+          <text x="200" y="256" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#5C7268">${safeSub}</text>
+        </svg>`;
+        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+      }
+
+      // 2. BOY DEMO DORIXONA MAHSULOTLARI (SO‘MDA, ISHLAB CHIQARUVCHI, OTC / RX)
+      const DEFAULT_PRODUCTS = [
+        {
+          id: "p-1",
+          name: "Vitamin D3 2000 IU",
+          category: "Vitaminlar",
+          price: 85000,
+          oldPrice: 105000,
+          isPromo: true,
+          bestseller: true,
+          isNew: false,
+          recommended: true,
+          rxRequired: false,
+          manufacturer: "BioFarm Lab",
+          shortDesc: "Suyaklar, immunitet va umumiy quvvatni qo‘llab-quvvatlovchi kapsulalar (60 dona).",
+          fullDesc: "Vitamin D3 (xolekalsiferol) organizmda kalsiy va fosfor almashinuvini qo‘llab-quvvatlaydi, immunitet tizimiga yordam beradi. Qo‘llashdan oldin shifokor yoki farmatsevt bilan maslahatlashing.",
+          usage: "Kattalarga kuniga 1 kapsuladan ovqat vaqtida yoki shifokor tavsiyasiga ko‘ra."
+        },
+        {
+          id: "p-2",
+          name: "Omega-3 Baliq Yog‘i",
+          category: "Vitaminlar",
+          price: 118000,
+          oldPrice: 0,
+          isPromo: false,
+          bestseller: true,
+          isNew: true,
+          recommended: true,
+          rxRequired: false,
+          manufacturer: "NordicHealth",
+          shortDesc: "EPA va DHA yog‘ kislotalari majmuasi, yurak va miya faoliyati uchun (90 kapsula).",
+          fullDesc: "Yuqori tozalanish darajasidagi baliq yog‘i asosidagi biologik faol qo‘shimcha. Lipid muvozanati va diqqatni jamlashga yordam beradi.",
+          usage: "Kuniga 1–2 kapsuladan ovqat bilan birga."
+        },
+        {
+          id: "p-3",
+          name: "Chaqaloqlar uchun Yumshoq Krem",
+          category: "Bolalar mahsulotlari",
+          price: 64000,
+          oldPrice: 78000,
+          isPromo: true,
+          bestseller: true,
+          isNew: false,
+          recommended: true,
+          rxRequired: false,
+          manufacturer: "BabyCare Plus",
+          shortDesc: "Pantenol va romashka ekstraktli himoya kremi, nozik terini tinchlantiradi.",
+          fullDesc: "Kundalik parvarish uchun mo‘ljallangan gipoallergen bolalar kremi. Terini quruqlik va ishqalanishdan yumshoq himoya qiladi.",
+          usage: "Toza va quruq teriga yupqa qatlam qilib surting."
+        },
+        {
+          id: "p-4",
+          name: "Avtomatik Tonometr Pro",
+          category: "Tibbiy jihozlar",
+          price: 340000,
+          oldPrice: 390000,
+          isPromo: true,
+          bestseller: true,
+          isNew: true,
+          recommended: true,
+          rxRequired: false,
+          manufacturer: "MedTech Instruments",
+          shortDesc: "Qon bosimi va yurak urishini aniqlovchi raqamli bilak/yelka qurilmasi.",
+          fullDesc: "Katta LCD ekranli, xotira funksiyasiga ega zamonaviy arterial bosim o‘lchagich. Uy sharoitida muntazam nazorat uchun qulay.",
+          usage: "O‘lchashdan 15 daqiqa oldin tinch holatda o‘tiring va manjetni to‘g‘ri mahkamlang."
+        },
+        {
+          id: "p-5",
+          name: "Antibakterial Qo‘l Geli 500 ml",
+          category: "Gigiyena",
+          price: 42000,
+          oldPrice: 0,
+          isPromo: false,
+          bestseller: false,
+          isNew: true,
+          recommended: false,
+          rxRequired: false,
+          manufacturer: "PureGuard",
+          shortDesc: "Glitserin qo‘shilgan gigiyenik antiseptik gel, terini qurituvchi ta’sirsiz.",
+          fullDesc: "Kundalik gigiyena uchun qulay dispenserli vosita. Qo‘llarni tez va qulay tozalashga yordam beradi.",
+          usage: "3 ml gelni qo‘llarga surtib, to‘liq quriguncha ishqalang."
+        },
+        {
+          id: "p-6",
+          name: "Namlantiruvchi Yuz Zardobi (Hyaluron)",
+          category: "Kosmetika",
+          price: 135000,
+          oldPrice: 160000,
+          isPromo: true,
+          bestseller: false,
+          isNew: true,
+          recommended: true,
+          rxRequired: false,
+          manufacturer: "DermaVibe",
+          shortDesc: "Gialuron kislota va B5 vitaminli yengil kosmetik zardob.",
+          fullDesc: "Yuz terisining namlik balansini saqlashga va silliqligini oshirishga yordam beruvchi dermatologik kosmetika vositasi.",
+          usage: "Ertalab va kechqurun tozalangan teriga 2–3 tomchi surting."
+        },
+        {
+          id: "p-7",
+          name: "Steril Bint va Leykoplastir To‘plami",
+          category: "Birinchi yordam vositalari",
+          price: 38000,
+          oldPrice: 0,
+          isPromo: false,
+          bestseller: true,
+          isNew: false,
+          recommended: true,
+          rxRequired: false,
+          manufacturer: "SafeAid",
+          shortDesc: "Uyda, safarda va avtomobilda birinchi yordam ko‘rsatish uchun zarur vositalar.",
+          fullDesc: "Steril doka bintlar, bakteritsid plastirlar va antiseptik salfetkalar jamlanmasi.",
+          usage: "Mayda shikastlanishlarda jarohat atrofini tozalab, steril bog‘lam qo‘ying."
+        },
+        {
+          id: "p-8",
+          name: "O‘tkir Og‘riq Qoldiruvchi Tabletkalar (Rx)",
+          category: "Dori vositalari",
+          price: 72000,
+          oldPrice: 0,
+          isPromo: false,
+          bestseller: false,
+          isNew: true,
+          recommended: false,
+          rxRequired: true,
+          manufacturer: "PharmaLine",
+          shortDesc: "Retsept asosida beriladigan dori vositasi. Savatchaga qo‘shishda demo retsept tekshiruvi talab etiladi.",
+          fullDesc: "Faqat shifokor retsepti va ko‘rsatmasi bo‘yicha qo‘llaniladigan dori vositasi. Ushbu saytda retsept tekshirish bosqichi demo ko‘rinishida ishlaydi.",
+          usage: "Faqat shifokor tayinlagan dozada va muddatda qabul qiling."
+        },
+        {
+          id: "p-9",
+          name: "Antibiotik Suspenziya Bolalar uchun (Rx)",
+          category: "Bolalar mahsulotlari",
+          price: 94000,
+          oldPrice: 0,
+          isPromo: false,
+          bestseller: false,
+          isNew: false,
+          recommended: false,
+          rxRequired: true,
+          manufacturer: "MediKids Pharma",
+          shortDesc: "Retsept talab etiladigan pediatrik preparat. Demo retsept tekshiruvidan keyin savatchaga o‘tadi.",
+          fullDesc: "Pediatr retsepti asosida beriladigan vosita. Mustaqil ravishda qo‘llash mumkin emas.",
+          usage: "Shifokor retseptidagi aniq miqdorga rioya qiling."
+        },
+        {
+          id: "p-10",
+          name: "Elektr Termometr (Tezkor o‘lchov)",
+          category: "Tibbiy jihozlar",
+          price: 58000,
+          oldPrice: 69000,
+          isPromo: true,
+          bestseller: false,
+          isNew: false,
+          recommended: true,
+          rxRequired: false,
+          manufacturer: "MedTech Instruments",
+          shortDesc: "Tana haroratini aniqlash uchun xavfsiz raqamli termometr.",
+          fullDesc: "Ovozli signalga ega, simobsiz xavfsiz elektron termometr.",
+          usage: "Qo‘ltiq osti yoki og‘iz bo‘shlig‘ida ko‘rsatmaga muvofiq o‘lchang."
+        }
+      ].map((p) => ({
+        ...p,
+        image: makeProductArtwork(p.name, p.manufacturer, p.rxRequired ? "#B45309" : "#15966A")
+      }));
+
+      const FAQ_ITEMS = [
+        {
+          q: "Retsept talab qilinadigan dorilar qanday rasmiylashtiriladi?",
+          a: "Retseptli ('Retsept talab etiladi') mahsulotlar oddiy bir bosish bilan savatchaga qo‘shilmaydi. Avval demo retsept tekshirish oynasida retsept raqami va shifokor ma’lumoti kiritiladi. Haqiqiy dorixonada retseptni litsenziyalangan farmatsevt tekshiradi."
+        },
+        {
+          q: "Mahsulotlar, savatcha va buyurtmalar saqlanadimi?",
+          a: "Ha, barcha ma’lumotlar brauzeringizdagi localStorage xotirasida saqlanadi, sahifa yangilanganda ham yo‘qolmaydi."
+        },
+        {
+          q: "Yetkazib berish qancha vaqt oladi va narxi qancha?",
+          a: "Toshkent bo‘ylab tezkor yetkazib berish 60 daqiqagacha amalga oshiriladi. 150 000 so‘mdan yuqori buyurtmalarga yetkazib berish bepul."
+        },
+        {
+          q: "Dorixona filiallari bilan qanday bog‘lanish mumkin?",
+          a: "Yagona aloqa raqami: +998 95 061 10 12."
+        }
+      ];
+
+      // STORAGE KEYS
+      const STORAGE_KEYS = {
+        products: "dorixona_plus_products_v1",
+        cart: "dorixona_plus_cart_v1",
+        orders: "dorixona_plus_orders_v1",
+        profile: "dorixona_plus_profile_v1",
+        prescriptions: "dorixona_plus_rx_v1"
+      };
+
+      let selectedCategory = "Barchasi";
+      let pendingRxProductId = null;
+
+      function formatUZS(amount) {
+        return Number(amount || 0).toLocaleString("ru-RU").replace(/,/g, " ") + " so‘m";
+      }
+
+      function showToast(msg) {
+        const box = document.getElementById("pharma-toast");
+        const txt = document.getElementById("pharma-toast-msg");
+        if (!box || !txt) return;
+        txt.textContent = msg;
+        box.classList.add("show");
+        clearTimeout(window.__pharmaToastTimer);
+        window.__pharmaToastTimer = setTimeout(() => {
+          box.classList.remove("show");
+        }, 3200);
+      }
+
+      function readJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function writeJSON(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (err) {
+          showToast("Brauzer xotirasiga yozishda xatolik.");
+        }
+      }
+
+      function initStorageDefaults() {
+        if (!localStorage.getItem(STORAGE_KEYS.products)) {
+          writeJSON(STORAGE_KEYS.products, DEFAULT_PRODUCTS);
+        }
+        if (!localStorage.getItem(STORAGE_KEYS.cart)) {
+          writeJSON(STORAGE_KEYS.cart, []);
+        }
+        if (!localStorage.getItem(STORAGE_KEYS.orders)) {
+          writeJSON(STORAGE_KEYS.orders, []);
+        }
+        if (!localStorage.getItem(STORAGE_KEYS.profile)) {
+          writeJSON(STORAGE_KEYS.profile, {
+            name: "",
+            phone: "+998 95 061 10 12",
+            address: ""
+          });
+        }
+        if (!localStorage.getItem(STORAGE_KEYS.prescriptions)) {
+          writeJSON(STORAGE_KEYS.prescriptions, []);
+        }
+      }
+
+      function getProducts() {
+        return readJSON(STORAGE_KEYS.products, DEFAULT_PRODUCTS);
+      }
+
+      // PAGE NAVIGATION
+      window.switchPage = function (pageKey) {
+        document.querySelectorAll(".page-view").forEach((sec) => sec.classList.remove("active"));
+        const target = document.getElementById("page-" + pageKey);
+        if (target) target.classList.add("active");
+
+        document.querySelectorAll(".nav-btn[data-page]").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-page") === pageKey);
+        });
+        document.querySelectorAll(".mobile-nav-item[data-page]").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-page") === pageKey);
+        });
+
+        if (pageKey === "catalog") {
+          renderCatalogCategoryPills();
+          renderFullCatalog();
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+
+      window.toggleMobileDrawer = function () {
+        const panel = document.getElementById("mobile-menu-panel");
+        const btn = document.getElementById("mobile-burger-btn");
+        if (!panel) return;
+        const opened = panel.classList.toggle("open");
+        if (btn) btn.setAttribute("aria-expanded", String(opened));
+      };
+
+      window.closeMobileDrawer = function () {
+        const panel = document.getElementById("mobile-menu-panel");
+        const btn = document.getElementById("mobile-burger-btn");
+        if (panel) panel.classList.remove("open");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      };
+
+      // SEARCH & FILTER HELPERS
+      window.handleGlobalSearchInput = function (val) {
+        const clearBtn = document.getElementById("clear-global-search-btn");
+        if (clearBtn) {
+          clearBtn.classList.toggle("visible", Boolean(val && val.trim().length > 0));
+        }
+        const activeCatalog = document.getElementById("page-catalog")?.classList.contains("active");
+        if (activeCatalog) {
+          renderFullCatalog();
+        }
+      };
+
+      window.submitGlobalSearch = function () {
+        const val = (document.getElementById("global-search-input")?.value || "").trim();
+        switchPage("catalog");
+        renderFullCatalog();
+        if (val) {
+          showToast(`"${val}" bo‘yicha qidiruv natijalari`);
+        }
+      };
+
+      window.clearGlobalSearch = function () {
+        const inp = document.getElementById("global-search-input");
+        if (inp) inp.value = "";
+        handleGlobalSearchInput("");
+        renderFullCatalog();
+      };
+
+      window.openCatalogWithFilter = function (categoryName) {
+        selectedCategory = categoryName || "Barchasi";
+        const promoChk = document.getElementById("promo-only-checkbox");
+        if (promoChk) promoChk.checked = false;
+        switchPage("catalog");
+        renderCatalogCategoryPills();
+        renderFullCatalog();
+      };
+
+      window.activatePromoFilter = function () {
+        selectedCategory = "Barchasi";
+        const promoChk = document.getElementById("promo-only-checkbox");
+        if (promoChk) promoChk.checked = true;
+        switchPage("catalog");
+        renderCatalogCategoryPills();
+        renderFullCatalog();
+        showToast("Aksiya va chegirmali mahsulotlar ko‘rsatildi");
+      };
+
+      window.resetCatalogFilters = function () {
+        selectedCategory = "Barchasi";
+        const inp = document.getElementById("global-search-input");
+        if (inp) inp.value = "";
+        handleGlobalSearchInput("");
+        const promoChk = document.getElementById("promo-only-checkbox");
+        if (promoChk) promoChk.checked = false;
+        const sortSel = document.getElementById("catalog-sort-select");
+        if (sortSel) sortSel.value = "default";
+        renderCatalogCategoryPills();
+        renderFullCatalog();
+      };
+
+      // PRODUCT CARD RENDERING
+      function buildProductCardHTML(prod) {
+        const rxBadge = prod.rxRequired
+          ? `<span class="badge-rx-status badge-rx">Retsept talab etiladi</span>`
+          : `<span class="badge-rx-status badge-otc">Retseptsiz</span>`;
+
+        const discountPct = prod.oldPrice && prod.oldPrice > prod.price
+          ? Math.round(((prod.oldPrice - prod.price) / prod.oldPrice) * 100)
+          : 0;
+        const discBadge = discountPct > 0 ? `<span class="badge-discount">-${discountPct}%</span>` : "";
+
+        const oldPriceHTML = prod.oldPrice && prod.oldPrice > prod.price
+          ? `<span class="product-price-old">${formatUZS(prod.oldPrice)}</span>`
+          : "";
+
+        const addActionBtn = prod.rxRequired
+          ? `<button type="button" onclick="handleAddProductClick('${prod.id}')" class="btn-mint btn-card-sm">📋 Retsept tekshirish</button>`
+          : `<button type="button" onclick="handleAddProductClick('${prod.id}')" class="btn-pharma btn-card-sm">+ Savatga</button>`;
+
+        return `
+          <article class="product-card">
+            <div>
+              <div class="product-thumb-wrap">
+                <img src="${prod.image}" alt="${prod.name}" />
+                ${rxBadge}
+                ${discBadge}
+              </div>
+              <div class="product-body">
+                <div class="product-cat-label">${prod.category}</div>
+                <h3 class="product-title">${prod.name}</h3>
+                <div class="product-maker">Ishlab chiqaruvchi: <strong>${prod.manufacturer}</strong></div>
+                <p class="product-desc-short">${prod.shortDesc}</p>
+                <div>
+                  <span class="product-price-now">${formatUZS(prod.price)}</span>
+                  ${oldPriceHTML}
+                </div>
+              </div>
+            </div>
+            <div class="product-card-actions">
+              <button type="button" onclick="openProductDetailModal('${prod.id}')" class="btn-light-outline btn-card-sm">
+                Batafsil ma’lumot
+              </button>
+              ${addActionBtn}
+            </div>
+          </article>
+        `;
+      }
+
+      function renderHomeSections() {
+        const catGrid = document.getElementById("home-categories-grid");
+        if (catGrid) {
+          catGrid.innerHTML = CATEGORIES.map((c) => `
+            <button type="button" onclick="openCatalogWithFilter('${c.name.replace(/'/g, "\\'")}')" class="cat-box-card">
+              <div class="cat-box-icon">${c.icon}</div>
+              <div class="cat-box-title">${c.name}</div>
+            </button>
+          `).join("");
+        }
+
+        const all = getProducts();
+        const bestGrid = document.getElementById("bestsellers-grid");
+        const newGrid = document.getElementById("new-arrivals-grid");
+        const recGrid = document.getElementById("recommended-grid");
+
+        if (bestGrid) {
+          bestGrid.innerHTML = all.filter((p) => p.bestseller).slice(0, 4).map(buildProductCardHTML).join("");
+        }
+        if (newGrid) {
+          newGrid.innerHTML = all.filter((p) => p.isNew).slice(0, 4).map(buildProductCardHTML).join("");
+        }
+        if (recGrid) {
+          recGrid.innerHTML = all.filter((p) => p.recommended).slice(0, 4).map(buildProductCardHTML).join("");
+        }
+
+        const faqContainer = document.getElementById("pharma-faq-container");
+        if (faqContainer) {
+          faqContainer.innerHTML = FAQ_ITEMS.map((item, idx) => `
+            <div class="faq-box">
+              <button type="button" onclick="togglePharmaFaq(${idx})" class="faq-trigger">
+                <span>${item.q}</span>
+                <span id="pharma-faq-sign-${idx}">+</span>
+              </button>
+              <div id="pharma-faq-body-${idx}" class="faq-content">${item.a}</div>
+            </div>
+          `).join("");
+        }
+      }
+
+      window.togglePharmaFaq = function (idx) {
+        const body = document.getElementById("pharma-faq-body-" + idx);
+        const sign = document.getElementById("pharma-faq-sign-" + idx);
+        if (!body) return;
+        const open = body.classList.toggle("open");
+        if (sign) sign.textContent = open ? "−" : "+";
+      };
+
+      function renderCatalogCategoryPills() {
+        const container = document.getElementById("catalog-category-pills");
+        if (!container) return;
+        const names = ["Barchasi", ...CATEGORIES.map((c) => c.name)];
+        container.innerHTML = names.map((name) => `
+          <button type="button" onclick="selectCatalogCategory('${name.replace(/'/g, "\\'")}')" class="cat-pill ${selectedCategory === name ? "active" : ""}">
+            ${name}
+          </button>
+        `).join("");
+      }
+
+      window.selectCatalogCategory = function (name) {
+        selectedCategory = name;
+        renderCatalogCategoryPills();
+        renderFullCatalog();
+      };
+
+      window.renderFullCatalog = function () {
+        const grid = document.getElementById("full-catalog-grid");
+        const empty = document.getElementById("catalog-empty-state");
+        const counter = document.getElementById("catalog-result-counter");
+        if (!grid) return;
+
+        const q = (document.getElementById("global-search-input")?.value || "").trim().toLowerCase();
+        const promoOnly = Boolean(document.getElementById("promo-only-checkbox")?.checked);
+        const sortMode = document.getElementById("catalog-sort-select")?.value || "default";
+
+        let list = getProducts().filter((p) => {
+          const catMatch = selectedCategory === "Barchasi" || p.category === selectedCategory;
+          const promoMatch = !promoOnly || Boolean(p.isPromo);
+          const searchMatch =
+            !q ||
+            p.name.toLowerCase().includes(q) ||
+            p.category.toLowerCase().includes(q) ||
+            p.manufacturer.toLowerCase().includes(q) ||
+            p.shortDesc.toLowerCase().includes(q);
+          return catMatch && promoMatch && searchMatch;
+        });
+
+        if (sortMode === "price-asc") {
+          list = [...list].sort((a, b) => a.price - b.price);
+        } else if (sortMode === "price-desc") {
+          list = [...list].sort((a, b) => b.price - a.price);
+        }
+
+        if (counter) {
+          counter.textContent = `Topildi: ${list.length} ta mahsulot`;
+        }
+
+        if (list.length === 0) {
+          grid.innerHTML = "";
+          if (empty) empty.style.display = "block";
+        } else {
+          if (empty) empty.style.display = "none";
+          grid.innerHTML = list.map(buildProductCardHTML).join("");
+        }
+      };
+
+      // PRODUCT DETAIL MODAL
+      window.openProductDetailModal = function (productId) {
+        const prod = getProducts().find((p) => p.id === productId);
+        const modal = document.getElementById("product-detail-modal");
+        const content = document.getElementById("product-detail-content");
+        if (!prod || !modal || !content) return;
+
+        const rxNotice = prod.rxRequired
+          ? `<div class="demo-alert" style="margin-bottom:14px;"><span class="demo-tag">Retseptli</span><div>Ushbu mahsulot <strong>retsept talab etadi</strong>. Savatchaga qo‘shishdan oldin demo retsept tekshirish bosqichidan o‘tiladi.</div></div>`
+          : `<div style="background:var(--pharma-secondary-soft); color:var(--pharma-primary-dark); padding:10px 14px; border-radius:12px; font-size:12.5px; font-weight:700; margin-bottom:14px;">✓ Retseptsiz sotiladi (OTC)</div>`;
+
+        const actionButton = prod.rxRequired
+          ? `<button type="button" onclick="closeProductDetailModal(); openPrescriptionModal('${prod.id}')" class="btn-mint">📋 Demo retsept tekshirish</button>`
+          : `<button type="button" onclick="addDirectlyToCart('${prod.id}'); closeProductDetailModal()" class="btn-pharma">🛒 Savatga qo‘shish</button>`;
+
+        content.innerHTML = `
+          <div class="modal-top">
+            <div>
+              <h3 style="margin:0; font-size:18px; font-weight:800;">${prod.name}</h3>
+              <p style="margin:2px 0 0; font-size:12px; color:var(--pharma-secondary);">${prod.category} • Ishlab chiqaruvchi: ${prod.manufacturer}</p>
+            </div>
+            <button type="button" onclick="closeProductDetailModal()" class="modal-x-btn" aria-label="Yopish">✕</button>
+          </div>
+          <div style="padding:20px;">
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:18px; align-items:center; margin-bottom:16px;">
+              <img src="${prod.image}" alt="${prod.name}" style="width:100%; border-radius:16px; border:1px solid var(--pharma-border);" />
+              <div>
+                <div style="font-size:22px; font-weight:800; color:var(--pharma-primary-dark); margin-bottom:8px;">${formatUZS(prod.price)}</div>
+                <p style="margin:0 0 10px; font-size:13.5px; color:#2B4237;">${prod.fullDesc}</p>
+                <div style="font-size:12.5px; background:var(--pharma-bg); padding:10px 12px; border-radius:12px; border:1px solid var(--pharma-border);">
+                  <strong>Qo‘llash eslatmasi:</strong> ${prod.usage}
+                </div>
+              </div>
+            </div>
+            ${rxNotice}
+            <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end;">
+              <button type="button" onclick="closeProductDetailModal()" class="btn-light-outline">Yopish</button>
+              ${actionButton}
+            </div>
+          </div>
+        `;
+        modal.classList.add("open");
+      };
+
+      window.closeProductDetailModal = function () {
+        const modal = document.getElementById("product-detail-modal");
+        if (modal) modal.classList.remove("open");
+      };
+
+      // PRESCRIPTION RULE: NO DIRECT 1-CLICK ADD FOR RX ITEMS
+      window.handleAddProductClick = function (productId) {
+        const prod = getProducts().find((p) => p.id === productId);
+        if (!prod) return;
+        if (prod.rxRequired) {
+          openPrescriptionModal(productId);
+        } else {
+          addDirectlyToCart(productId);
+        }
+      };
+
+      window.openPrescriptionModal = function (productId) {
+        const prod = getProducts().find((p) => p.id === productId);
+        const modal = document.getElementById("prescription-modal");
+        const targetBox = document.getElementById("rx-target-product-box");
+        if (!prod || !modal) return;
+
+        pendingRxProductId = productId;
+        const form = document.getElementById("prescription-verify-form");
+        if (form) form.reset();
+        document.querySelectorAll("#prescription-modal .field-error").forEach((e) => e.classList.remove("show"));
+
+        if (targetBox) {
+          targetBox.innerHTML = `<strong>Mahsulot:</strong> ${prod.name} (${formatUZS(prod.price)})<br/><span style="color:var(--pharma-muted); font-size:12px;">Ishlab chiqaruvchi: ${prod.manufacturer}</span>`;
+        }
+        modal.classList.add("open");
+      };
+
+      window.closePrescriptionModal = function () {
+        pendingRxProductId = null;
+        const modal = document.getElementById("prescription-modal");
+        if (modal) modal.classList.remove("open");
+      };
+
+      window.submitPrescriptionVerification = function (ev) {
+        ev.preventDefault();
+        if (!pendingRxProductId) return;
+
+        const code = (document.getElementById("rx-code-input")?.value || "").trim();
+        const doctor = (document.getElementById("rx-doctor-input")?.value || "").trim();
+        const checked = Boolean(document.getElementById("rx-confirm-checkbox")?.checked);
+
+        let valid = true;
+        const errCode = document.getElementById("rx-err-code");
+        const errDoc = document.getElementById("rx-err-doctor");
+        const errChk = document.getElementById("rx-err-check");
+
+        if (code.length < 4) {
+          if (errCode) errCode.classList.add("show");
+          valid = false;
+        } else if (errCode) errCode.classList.remove("show");
+
+        if (doctor.length < 3) {
+          if (errDoc) errDoc.classList.add("show");
+          valid = false;
+        } else if (errDoc) errDoc.classList.remove("show");
+
+        if (!checked) {
+          if (errChk) errChk.classList.add("show");
+          valid = false;
+        } else if (errChk) errChk.classList.remove("show");
+
+        if (!valid) return;
+
+        const btn = document.getElementById("rx-verify-btn");
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = "⏳ Demo retsept tekshirilmoqda...";
+        }
+
+        const prodIdToAdd = pendingRxProductId;
+        setTimeout(() => {
+          const rxLogs = readJSON(STORAGE_KEYS.prescriptions, []);
+          rxLogs.unshift({
+            productId: prodIdToAdd,
+            rxCode: code,
+            doctor,
+            verifiedAt: new Date().toLocaleString("uz-UZ")
+          });
+          writeJSON(STORAGE_KEYS.prescriptions, rxLogs);
+
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = "✓ Demo retseptni tekshirish va savatchaga qo‘shish";
+          }
+
+          closePrescriptionModal();
+          addDirectlyToCart(prodIdToAdd, true);
+        }, 350);
+      };
+
+      // CART FUNCTIONS (LOCALSTORAGE)
+      function addDirectlyToCart(productId, verifiedRx) {
+        const prod = getProducts().find((p) => p.id === productId);
+        if (!prod) return;
+        const cart = readJSON(STORAGE_KEYS.cart, []);
+        const found = cart.find((item) => item.id === productId);
+        if (found) {
+          found.qty += 1;
+        } else {
+          cart.push({
+            id: prod.id,
+            name: prod.name,
+            price: prod.price,
+            rxRequired: Boolean(prod.rxRequired),
+            rxVerified: Boolean(verifiedRx),
+            qty: 1
+          });
+        }
+        writeJSON(STORAGE_KEYS.cart, cart);
+        refreshCartBadge();
+        showToast(
+          verifiedRx
+            ? `Demo retsept tekshirildi. "${prod.name}" savatchaga qo‘shildi.`
+            : `"${prod.name}" savatchaga qo‘shildi.`
+        );
+      }
+
+      window.updateCartItemQty = function (productId, delta) {
+        let cart = readJSON(STORAGE_KEYS.cart, []);
+        const item = cart.find((i) => i.id === productId);
+        if (!item) return;
+        item.qty += delta;
+        if (item.qty <= 0) {
+          cart = cart.filter((i) => i.id !== productId);
+        }
+        writeJSON(STORAGE_KEYS.cart, cart);
+        refreshCartBadge();
+        renderCartDrawerContent();
+      };
+
+      window.removeCartItem = function (productId) {
+        const next = readJSON(STORAGE_KEYS.cart, []).filter((i) => i.id !== productId);
+        writeJSON(STORAGE_KEYS.cart, next);
+        refreshCartBadge();
+        renderCartDrawerContent();
+      };
+
+      function refreshCartBadge() {
+        const cart = readJSON(STORAGE_KEYS.cart, []);
+        const count = cart.reduce((acc, item) => acc + item.qty, 0);
+        const badge = document.getElementById("header-cart-count");
+        if (badge) badge.textContent = String(count);
+      }
+
+      window.openCartDrawerModal = function () {
+        const prof = readJSON(STORAGE_KEYS.profile, {});
+        const nameInp = document.getElementById("checkout-name");
+        const phoneInp = document.getElementById("checkout-phone");
+        const addrInp = document.getElementById("checkout-address");
+        if (nameInp && !nameInp.value && prof.name) nameInp.value = prof.name;
+        if (phoneInp && !phoneInp.value && prof.phone) phoneInp.value = prof.phone;
+        if (addrInp && !addrInp.value && prof.address) addrInp.value = prof.address;
+
+        const successBox = document.getElementById("checkout-success-box");
+        if (successBox) successBox.style.display = "none";
+
+        renderCartDrawerContent();
+        const modal = document.getElementById("cart-drawer-modal");
+        if (modal) modal.classList.add("open");
+      };
+
+      window.closeCartDrawerModal = function () {
+        const modal = document.getElementById("cart-drawer-modal");
+        if (modal) modal.classList.remove("open");
+      };
+
+      function renderCartDrawerContent() {
+        const listEl = document.getElementById("cart-line-items");
+        const checkoutWrap = document.getElementById("cart-summary-and-checkout");
+        const subEl = document.getElementById("cart-subtotal-text");
+        const delEl = document.getElementById("cart-delivery-text");
+        const totEl = document.getElementById("cart-grand-total-text");
+        const delType = document.getElementById("checkout-delivery-type")?.value || "courier";
+
+        const cart = readJSON(STORAGE_KEYS.cart, []);
+        if (listEl) {
+          if (cart.length === 0) {
+            listEl.innerHTML = `<div style="text-align:center; padding:24px 10px; color:var(--pharma-muted); font-size:14px;">Savatchangiz hozircha bo‘sh.</div>`;
+          } else {
+            listEl.innerHTML = cart.map((item) => `
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px; border:1px solid var(--pharma-border); border-radius:14px; margin-bottom:10px; flex-wrap:wrap;">
+                <div>
+                  <div style="font-weight:800; font-size:14px;">${item.name}</div>
+                  <div style="font-size:12.5px; color:var(--pharma-primary-dark); font-weight:700;">
+                    ${formatUZS(item.price)}
+                    ${item.rxRequired ? ' • <span style="color:#B45309;">Demo retsept tekshirilgan</span>' : ""}
+                  </div>
+                </div>
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <button type="button" onclick="updateCartItemQty('${item.id}', -1)" class="btn-light-outline btn-card-sm" style="min-width:36px;">−</button>
+                  <span style="font-weight:800; padding:0 6px;">${item.qty}</span>
+                  <button type="button" onclick="updateCartItemQty('${item.id}', 1)" class="btn-light-outline btn-card-sm" style="min-width:36px;">+</button>
+                  <button type="button" onclick="removeCartItem('${item.id}')" class="btn-light-outline btn-card-sm" style="color:#C53030; border-color:#FEB2B2;">✕</button>
+                </div>
+              </div>
+            `).join("");
+          }
+        }
+
+        const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+        const deliveryFee = subtotal === 0 || delType === "pickup" || subtotal >= 150000 ? 0 : 15000;
+        const grandTotal = subtotal + deliveryFee;
+
+        if (subEl) subEl.textContent = formatUZS(subtotal);
+        if (delEl) delEl.textContent = deliveryFee === 0 ? "BEPUL" : formatUZS(deliveryFee);
+        if (totEl) totEl.textContent = formatUZS(grandTotal);
+        if (checkoutWrap) checkoutWrap.style.display = cart.length > 0 ? "block" : "none";
+      }
+
+      window.submitPharmacyOrder = function (ev) {
+        ev.preventDefault();
+        const cart = readJSON(STORAGE_KEYS.cart, []);
+        if (cart.length === 0) return;
+
+        const name = (document.getElementById("checkout-name")?.value || "").trim();
+        const phone = (document.getElementById("checkout-phone")?.value || "").trim();
+        const address = (document.getElementById("checkout-address")?.value || "").trim();
+        const delType = document.getElementById("checkout-delivery-type")?.value || "courier";
+
+        const errName = document.getElementById("chk-err-name");
+        const errPhone = document.getElementById("chk-err-phone");
+        const errAddr = document.getElementById("chk-err-address");
+
+        let ok = true;
+        if (name.length < 2) {
+          if (errName) errName.classList.add("show");
+          ok = false;
+        } else if (errName) errName.classList.remove("show");
+
+        if (phone.replace(/\D/g, "").length < 9) {
+          if (errPhone) errPhone.classList.add("show");
+          ok = false;
+        } else if (errPhone) errPhone.classList.remove("show");
+
+        if (address.length < 4) {
+          if (errAddr) errAddr.classList.add("show");
+          ok = false;
+        } else if (errAddr) errAddr.classList.remove("show");
+
+        if (!ok) {
+          showToast("Iltimos, ism, telefon va manzilni kiriting.");
+          return;
+        }
+
+        const btn = document.getElementById("checkout-submit-btn");
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = "⏳ Buyurtma rasmiylashtirilmoqda...";
+        }
+
+        setTimeout(() => {
+          const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+          const deliveryFee = delType === "pickup" || subtotal >= 150000 ? 0 : 15000;
+          const total = subtotal + deliveryFee;
+          const orderId = "DP-" + String(Math.floor(10000 + Math.random() * 90000));
+
+          const orders = readJSON(STORAGE_KEYS.orders, []);
+          orders.unshift({
+            id: orderId,
+            customerName: name,
+            customerPhone: phone,
+            address,
+            deliveryType: delType,
+            items: cart,
+            total,
+            createdAt: new Date().toLocaleString("uz-UZ")
+          });
+          writeJSON(STORAGE_KEYS.orders, orders);
+          writeJSON(STORAGE_KEYS.cart, []);
+          refreshCartBadge();
+
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = "✓ Buyurtma berish (Demo)";
+          }
+
+          const successBox = document.getElementById("checkout-success-box");
+          if (successBox) {
+            successBox.style.display = "block";
+            successBox.textContent = `Demo buyurtma (${orderId}) qabul qilindi va tarixga saqlandi! Jami: ${formatUZS(total)}. Savollar uchun: +998 95 061 10 12.`;
+          }
+          renderCartDrawerContent();
+          showToast(`Buyurtma ${orderId} saqlandi!`);
+        }, 350);
+      };
+
+      // PROFILE & ORDER HISTORY
+      window.openProfileModal = function () {
+        const prof = readJSON(STORAGE_KEYS.profile, {});
+        const nInp = document.getElementById("prof-name-input");
+        const pInp = document.getElementById("prof-phone-input");
+        const aInp = document.getElementById("prof-addr-input");
+        if (nInp) nInp.value = prof.name || "";
+        if (pInp) pInp.value = prof.phone || "+998 95 061 10 12";
+        if (aInp) aInp.value = prof.address || "";
+
+        renderProfileOrdersHistory();
+        const modal = document.getElementById("profile-modal");
+        if (modal) modal.classList.add("open");
+      };
+
+      window.closeProfileModal = function () {
+        const modal = document.getElementById("profile-modal");
+        if (modal) modal.classList.remove("open");
+      };
+
+      window.saveUserProfile = function (ev) {
+        ev.preventDefault();
+        const name = (document.getElementById("prof-name-input")?.value || "").trim();
+        const phone = (document.getElementById("prof-phone-input")?.value || "").trim();
+        const address = (document.getElementById("prof-addr-input")?.value || "").trim();
+        writeJSON(STORAGE_KEYS.profile, { name, phone, address });
+        const label = document.getElementById("header-profile-label");
+        if (label) label.textContent = name ? name.split(" ")[0] : "Profil";
+        showToast("Profil ma’lumotlari saqlandi.");
+      };
+
+      window.resetAllDemoStorage = function () {
+        Object.values(STORAGE_KEYS).forEach((k) => localStorage.removeItem(k));
+        initStorageDefaults();
+        refreshCartBadge();
+        renderHomeSections();
+        renderFullCatalog();
+        openProfileModal();
+        showToast("Demo ma’lumotlar boshlang‘ich holatga qaytarildi.");
+      };
+
+      function renderProfileOrdersHistory() {
+        const container = document.getElementById("profile-orders-history");
+        if (!container) return;
+        const orders = readJSON(STORAGE_KEYS.orders, []);
+        if (orders.length === 0) {
+          container.innerHTML = `<p style="font-size:13px; color:var(--pharma-muted);">Hozircha buyurtmalar tarixi bo‘sh.</p>`;
+          return;
+        }
+        container.innerHTML = orders.map((o) => {
+          const itemsSummary = (o.items || []).map((i) => `${i.name} ×${i.qty}`).join(", ");
+          return `
+            <div style="border:1px solid var(--pharma-border); background:var(--pharma-bg); border-radius:14px; padding:12px 14px; margin-bottom:10px; font-size:13px;">
+              <div style="display:flex; justify-content:space-between; font-weight:800; margin-bottom:4px;">
+                <span>${o.id} • ${formatUZS(o.total)}</span>
+                <span style="color:var(--pharma-muted); font-size:11.5px;">${o.createdAt}</span>
+              </div>
+              <div style="color:#2B4237; margin-bottom:3px;">${itemsSummary}</div>
+              <div style="font-size:12px; color:var(--pharma-muted);">${o.customerName} (${o.customerPhone}) — ${o.address}</div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // CONTACT FORM
+      window.handleContactSubmit = function (ev) {
+        ev.preventDefault();
+        const btn = document.getElementById("pharma-contact-btn");
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = "⏳ Yuborilmoqda...";
+        }
+        setTimeout(() => {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = "Xabarni yuborish";
+          }
+          ev.target.reset();
+          showToast("Murojaatingiz qabul qilindi! Aloqa: +998 95 061 10 12");
+        }, 300);
+      };
+
+      // Close modal on backdrop click
+      document.querySelectorAll(".modal-overlay").forEach((overlay) => {
+        overlay.addEventListener("click", function (e) {
+          if (e.target === overlay) {
+            overlay.classList.remove("open");
+          }
+        });
+      });
+
+      // BOOT
+      initStorageDefaults();
+      const savedProf = readJSON(STORAGE_KEYS.profile, {});
+      if (savedProf.name) {
+        const label = document.getElementById("header-profile-label");
+        if (label) label.textContent = savedProf.name.split(" ")[0];
+      }
+      renderHomeSections();
+      refreshCartBadge();
+    })();
+  </script>
+</body>
+</html>
